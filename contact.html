@@ -156,15 +156,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 class="section-title">Send us a message</h2>
     <p class="section-intro">A quick note about your day — date, guest count, location, and what you're imagining.</p>
     <form class="form-card" id="enquiry-form" action="https://formspree.io/f/mqeryylv" method="POST">
-      <div class="form-row"><label>Name</label><input type="text" name="name" required></div>
-      <div class="form-row"><label>Email</label><input type="email" name="email" required></div>
-      <div class="form-row"><label>Phone</label><input type="tel" name="phone"></div>
-      <div class="form-row"><label>Date of event</label><input type="date" name="event_date"></div>
-      <div class="form-row"><label>Number of guests</label><input type="number" name="guests" min="1"></div>
-      <div class="form-row"><label>Type of event</label><input type="text" name="event_type" placeholder="Wedding, party, corporate…"></div>
-      <div class="form-row"><label>Tell us more</label><textarea name="message" placeholder="Venue, dietary requirements, any extras you'd like…"></textarea></div>
+      <div class="form-row"><label>Name</label><input type="text" name="name" required placeholder="Your full name"></div>
+      <div class="form-row"><label>Email</label><input type="email" name="email" required placeholder="you@example.com"></div>
+      <div class="form-row"><label>Phone</label><input type="tel" name="phone" required placeholder="The best number to reach you on"></div>
+      <div class="form-row">
+        <label>Which package?</label>
+        <select name="package">
+          <option value="" disabled selected>Choose a package</option>
+          <option>Hog Roast 100</option>
+          <option>Hog Roast 150</option>
+          <option>Barbeque</option>
+          <option>From The Sea</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-row package-details-row" hidden><label>Package details (optional)</label><textarea name="package_details" disabled placeholder="Not sure, or after something different? Tell us what you have in mind"></textarea></div>
+      <div class="form-row"><label>Date of event</label><input type="date" name="event_date" required></div>
+      <div class="form-row"><label>Service start time</label><input type="time" name="start_time"></div>
+      <div class="form-row"><label>Number of guests</label><input type="number" name="guests" min="1" required placeholder="Roughly how many people?"></div>
+      <div class="form-row"><label>Type of event</label><input type="text" name="event_type" placeholder="Party, wedding, corporate event…"></div>
+      <div class="form-row"><label>Venue address</label><input type="text" name="venue" required placeholder="Address and postcode of the venue"></div>
+      <div class="form-row"><label>Notes (dietary requirements, extras…)</label><textarea name="message" placeholder="Dietary needs, access at the venue, anything else we should know"></textarea></div>
       <input type="hidden" name="_subject" value="New enquiry from thegipsyhillsmokehouse.com">
-      <div class="form-actions"><button type="submit" class="btn btn-primary">Send</button></div>
+      <div class="form-actions"><button type="submit" class="btn btn-primary">Submit Enquiry</button></div>
       <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -197,7 +211,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </footer>
 
-<script src="/script.js?v=20261109b"></script>
+<script src="/script.js?v=20261125a"></script>
 <script src="/search.js?v=20260821b" defer></script>
 <script src="/cookie-consent.js?v=20261109c" defer></script>
 </body>

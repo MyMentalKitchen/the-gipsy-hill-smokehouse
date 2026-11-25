@@ -76,6 +76,20 @@ function ghsEventType(fd) {
   forms.forEach((form) => {
     const status = form.querySelector('.form-status');
 
+    // Show the optional "Package details" box only when "Other" is chosen
+    const pkg = form.querySelector('select[name="package"]');
+    const detailsRow = form.querySelector('.package-details-row');
+    const syncPackageDetails = () => {
+      if (!pkg || !detailsRow) return;
+      const show = pkg.value === 'Other';
+      detailsRow.hidden = !show;
+      const box = detailsRow.querySelector('textarea');
+      if (box) box.disabled = !show; // a hidden box is not sent
+    };
+    if (pkg) pkg.addEventListener('change', syncPackageDetails);
+    form.addEventListener('reset', () => setTimeout(syncPackageDetails, 0));
+    syncPackageDetails();
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = form.querySelector('button[type="submit"]');
