@@ -2,22 +2,44 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- Google tag + Consent Mode v2 (GHS) - must be the FIRST script in <head> -->
+  <!-- 1. Consent defaults (GHS) - must be the FIRST script in <head> -->
   <script>
+    // Define dataLayer and the gtag function.
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
 
     // Analytics and ad cookies are OFF until the visitor accepts (UK PECR / Google Consent Mode v2)
     gtag('consent', 'default', {
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      analytics_storage: 'denied',
-      wait_for_update: 500
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
     });
     gtag('set', 'ads_data_redaction', true);
+  </script>
 
-    // Returning visitor: switch on whatever they accepted last time
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WT5RSM4');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Send consent updates when users interact with the consent banner (cookie-consent.js) -->
+  <script>
+    function allConsentGranted() {
+      gtag('consent', 'update', {
+        'ad_user_data': 'granted',
+        'ad_personalization': 'granted',
+        'ad_storage': 'granted',
+        'analytics_storage': 'granted'
+      });
+      try { localStorage.setItem('ghs_cc_v2', 'granted'); } catch (e) {}
+    }
+
+    // Returning visitor: re-apply whatever they accepted last time
     // ghs_cc_v2 = granted (both) | analytics | ads | denied
     try {
       (function () {
@@ -26,27 +48,22 @@
         var ad = c === 'granted' || c === 'ads';
         if (an || ad) {
           gtag('consent', 'update', {
-            ad_storage: ad ? 'granted' : 'denied',
-            ad_user_data: ad ? 'granted' : 'denied',
-            ad_personalization: ad ? 'granted' : 'denied',
-            analytics_storage: an ? 'granted' : 'denied'
+            'ad_storage': ad ? 'granted' : 'denied',
+            'ad_user_data': ad ? 'granted' : 'denied',
+            'ad_personalization': ad ? 'granted' : 'denied',
+            'analytics_storage': an ? 'granted' : 'denied'
           });
         }
       })();
     } catch (e) {}
+  </script>
 
+  <!-- Google Analytics 4 (G-QC3BZG396T) - not in the GTM container, so loaded directly -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QC3BZG396T"></script>
+  <script>
     gtag('js', new Date());
-    gtag('config', 'AW-355858447');
     gtag('config', 'G-QC3BZG396T');
   </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-355858447"></script>
-  <!-- Google Tag Manager (GTM-WT5RSM4) - after the consent defaults above so it respects Consent Mode -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-WT5RSM4');</script>
-  <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Our Story | The Gipsy Hill Smokehouse</title>
   <meta name="description" content="From a whole hog on a London street corner in 2004 to Borough Market, the festivals and the Smokehouse. Twenty years of hog roast, spit roast and barbecue catering.">
@@ -138,7 +155,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </footer>
 
-<script src="/script.js?v=20261109b"></script>
+<script src="/script.js?v=20261202a"></script>
 <script src="/search.js?v=20260821b" defer></script>
 <script src="/cookie-consent.js?v=20261109c" defer></script>
 </body>

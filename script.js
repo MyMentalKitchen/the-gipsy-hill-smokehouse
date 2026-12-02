@@ -55,7 +55,7 @@ function ghsEventType(fd) {
 (function () {
   document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
     a.addEventListener('click', () => {
-      ghsTrack(GHS_ADS.phone);
+      // Ads phone conversion now fires from GTM (GTM-WT5RSM4, tel: link click trigger)
       ghsGA('phone_click', { link_url: a.getAttribute('href') });
     });
   });
@@ -106,7 +106,9 @@ function ghsEventType(fd) {
         });
         if (res.ok) {
           form.reset();
-          ghsTrack(GHS_ADS.quote); // only fires once Formspree confirms the enquiry landed
+          // Ads "Get a Quote" conversion now fires from GTM on the quote_submitted event below
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'quote_submitted' }); // GTM trigger for the Ads "Get a Quote" conversion
           ghsGA('generate_lead', { event_type: ghsEventType(fd), form_id: 'enquiry-form' });
           if (status) {
             status.textContent = "Thanks — your message is on its way. We'll be in touch shortly.";
